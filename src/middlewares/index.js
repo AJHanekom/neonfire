@@ -1,21 +1,19 @@
-const express = require('express');
-const morgan = require('morgan');
-const responseTime = require('response-time');
+import { json, urlencoded } from "express";
+import morgan from "morgan";
+import responseTime from "response-time";
 
-const securityMiddleware = require('./security');
-const corsMiddleware = require('./cors'); 
+import securityMiddleware from "./security.js";
+import corsMiddleware from "./cors.js";
 
 function setupMiddlewares(app) {
+  app.use(securityMiddleware);
+  app.use(corsMiddleware);
 
-    app.use(securityMiddleware);
-    app.use(corsMiddleware);
+  app.use(morgan("dev"));
+  app.use(responseTime());
 
-    app.use(morgan('dev'));
-    app.use(responseTime());
-
-    app.use(express.json());
-    app.use(express.urlencoded({ extended: true }));
-
+  app.use(json());
+  app.use(urlencoded({ extended: true }));
 }
 
-module.exports = setupMiddlewares;
+export default setupMiddlewares;

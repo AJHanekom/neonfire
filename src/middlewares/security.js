@@ -1,12 +1,12 @@
-const helmet = require('helmet');
+import helmet from "helmet";
 
 const securityMiddleware = helmet({
-    contentSecurityPolicy: {
-        directives: {
-            defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'"],
-        },
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
     },
+  },
 });
 
-module.exports = securityMiddleware;
+export default securityMiddleware;
