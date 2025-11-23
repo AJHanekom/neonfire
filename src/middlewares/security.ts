@@ -1,6 +1,6 @@
 import helmet from "helmet";
 
-const securityMiddleware = helmet({
+const helmetMiddleware = helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
@@ -9,4 +9,4 @@ const securityMiddleware = helmet({
   },
 });
 
-export default securityMiddleware;
+export default helmetMiddleware;

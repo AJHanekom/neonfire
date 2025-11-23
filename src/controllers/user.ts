@@ -1,9 +1,14 @@
-import db from "../db/index.js";
+import db from "../db/index.ts";
+import type { Request, Response, NextFunction } from "express";
 
 // =======================================================
 // POST /users - Create a new user
 // =======================================================
-export async function createUser(req, res, next) {
+export async function createUser(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
   const { username, email, firstName, lastName } = req.body;
 
   // Basic Input Validation
@@ -17,7 +22,6 @@ export async function createUser(req, res, next) {
     const userData = {
       username,
       email,
-      // Use optional fields if provided, otherwise they will be null/undefined and rely on DB defaults/constraints
       first_name: firstName,
       last_name: lastName,
     };

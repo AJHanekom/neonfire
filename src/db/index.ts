@@ -1,5 +1,5 @@
 import knex from "knex";
-import { development, production } from "./knexfile.js";
+import { development, production } from "./knexfile.ts";
 
 const environment = process.env.NODE_ENV;
 const config = environment === "production" ? production : development;

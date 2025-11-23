@@ -25,12 +25,18 @@
     "morgan": "^1.10.1",
     "mysql2": "^3.15.3",
     "response-time": "^2.3.4",
-    "sqlite3": "^5.1.7"
+    "sqlite3": "^5.1.7",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.3",
+    "@types/express": "^5.0.5",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^24.7.1",
+    "@types/response-time": "^2.3.9",
+    "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
 }

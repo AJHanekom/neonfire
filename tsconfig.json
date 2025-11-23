@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "NodeNext", 
+    "esModuleInterop": true,   
+    "allowSyntheticDefaultImports": true,
+    "module": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  }
+}

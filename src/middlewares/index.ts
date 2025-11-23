@@ -2,11 +2,11 @@ import { json, urlencoded } from "express";
 import morgan from "morgan";
 import responseTime from "response-time";
 
-import securityMiddleware from "./security.js";
-import corsMiddleware from "./cors.js";
+import helmetMiddleware from "./security.ts";
+import corsMiddleware from "./cors.ts";
 
 function setupMiddlewares(app) {
-  app.use(securityMiddleware);
+  app.use(helmetMiddleware);
   app.use(corsMiddleware);
 
   app.use(morgan("dev"));
