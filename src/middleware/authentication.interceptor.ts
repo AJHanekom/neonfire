@@ -1,7 +1,8 @@
+// Authentication interceptor which determines if the current jwt is valid and belongs to a user.
 import type { NextFunction, Request, Response } from "express";
 
 import jwt from "jsonwebtoken";
-import db from "../db/index.ts";
+import db from "../database/index.ts";
 import environment from "../environment.ts";
 
 interface CustomJwtPayload extends jwt.JwtPayload {
@@ -10,7 +11,6 @@ interface CustomJwtPayload extends jwt.JwtPayload {
 
 const protect = async (req: Request, res: Response, next: NextFunction) => {
   let token;
-
   if (
     req.headers.authorization &&
     req.headers.authorization.startsWith("Bearer ")

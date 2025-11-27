@@ -1,9 +1,7 @@
-import db from "../db/index.ts";
+import db from "../../../database/index.ts";
 import type { Request, Response, NextFunction } from "express";
 
-// =======================================================
-// POST /users - Create a new user
-// =======================================================
+// Create a new user
 export async function createUser(
   req: Request,
   res: Response,
@@ -41,9 +39,7 @@ export async function createUser(
   }
 }
 
-// =======================================================
-// PUT /users/:id - Update user by email
-// =======================================================
+// Update user by email
 export async function updateUserByEmail(req, res, next) {
   const { email } = req.params;
   const updateData = req.body;

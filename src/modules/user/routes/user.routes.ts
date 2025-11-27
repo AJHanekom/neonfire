@@ -1,5 +1,5 @@
 import { Router } from "express";
-import auth from "../middlewares/auth.ts";
+import auth from "../../../middleware/authentication.interceptor.ts";
 
 import {
   createUser,
@@ -9,12 +9,13 @@ import {
   deleteUserById,
   deleteUserByEmail,
   deleteAllUsers,
-} from "../controllers/user.ts";
+} from "../controllers/user.controller.ts";
 
 const router = Router();
 
 // GET routes
-router.get("/", auth.protect, getAllUsers);
+router.get("/", getAllUsers);
+// router.get("/", auth.protect, getAllUsers);
 
 // POST routes
 router.post("/", createUser);
