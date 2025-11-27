@@ -1,5 +1,4 @@
 // Entry point of the application
-
 import http from "http";
 import app from "./application.ts";
 import environment from "./environment.ts";
