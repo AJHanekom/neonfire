@@ -1,3 +1,4 @@
+import http from "http";
 import express from "express";
 import type { Application } from "express";
 
@@ -9,12 +10,18 @@ import setupRoutes from "./routes.ts";
 import errorHandler from "./utilities/error.ts";
 import notFoundHandler from "./utilities/404.ts";
 
-const app: Application = express();
+// websocket
+import { setupWebSocket } from "./websocket.ts";
 
+const app: Application = express();
+// only needed for attaching websocket
+const server = http.createServer(app);
+
+setupWebSocket(server);
 setupMiddlewares(app);
 setupRoutes(app);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-export default app;
+export default server;

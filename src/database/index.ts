@@ -1,7 +1,22 @@
+/* 
+  exports a knex database ready for use by the application
+*/
+
 import knex from "knex";
+import environment from "../environment.ts";
 import { development, production } from "./knexfile.ts";
 
-const environment = process.env.NODE_ENV;
-const config = environment === "production" ? production : development;
+const config = setEnvironment();
 
 export default knex(config);
+
+function setEnvironment() {
+  switch (environment.type) {
+    case "production":
+      return production;
+    case "development":
+      return development;
+    default:
+      return development;
+  }
+}
